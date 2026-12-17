@@ -18,4 +18,9 @@ class ModuloFormativo extends Model
         'descripcion',
         'ciclo_formativo_id',
     ];
+
+    public function estudiantes(): belongsToMany
+    {
+        return $this->belongsToMany(User::class, 'matriculas', 'modulo_formativo_id', 'estudiante_id')->withTimestamps();
+    }
 }
